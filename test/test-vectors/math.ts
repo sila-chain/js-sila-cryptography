@@ -1,4 +1,4 @@
-import { modInvert, modPow } from "ethereum-cryptography/math";
+import { modInvert, modPow } from "sila-cryptography/math";
 import { deepStrictEqual, throws } from "./assert.ts";
 
 describe("math", () => {

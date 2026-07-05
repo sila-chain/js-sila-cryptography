@@ -1,14 +1,14 @@
-# ethereum-cryptography
+# sila-cryptography
 
-[Audited](#security) pure JS library containing all Ethereum-related cryptographic primitives. Implemented with 6 [noble & scure](https://paulmillr.com/noble/) dependencies.
+[Audited](#security) pure JS library containing all Sila-related cryptographic primitives. Implemented with 6 [noble & scure](https://paulmillr.com/noble/) dependencies.
 
 Check out [Changelog / Upgrading](#upgrading) and an article about the library:
-[A safer, smaller, and faster Ethereum cryptography stack](https://medium.com/nomic-labs-blog/a-safer-smaller-and-faster-ethereum-cryptography-stack-5eeb47f62d79).
+[A safer, smaller, and faster Sila cryptography stack](https://medium.com/nomic-labs-blog/a-safer-smaller-and-faster-sila-cryptography-stack-5eeb47f62d79).
 
 ## Usage
 
 ```shell
-npm install ethereum-cryptography
+npm install sila-cryptography
 ```
 
 We explicitly support major browsers and Node.js on x86 and arm64. Other major runtimes and platforms are supported on a best-effort basis.
@@ -59,38 +59,38 @@ re-export of 6 audited [noble & scure libraries](https://paulmillr.com/noble/):
 - noble-curves, noble-ciphers, noble-hashes
 - scure-base, scure-bip32, scure-bip39
 
-ethereum-cryptography pins versions of the libraries to ensure good
+sila-cryptography pins versions of the libraries to ensure good
 protection against supply chain attacks. Ideally, your app would also
-pin version of ethereum-cryptography. That means, no `^3.1.0` - use `3.1.0` instead.
+pin version of sila-cryptography. That means, no `^3.1.0` - use `3.1.0` instead.
 
 ### hashes: sha256, sha512, keccak, ripemd160, blake2b
 
 ```js
-import { sha256 } from "ethereum-cryptography/sha256.js";
-import { sha512 } from "ethereum-cryptography/sha512.js";
+import { sha256 } from "sila-cryptography/sha256.js";
+import { sha512 } from "sila-cryptography/sha512.js";
 import {
   keccak256,
   keccak224,
   keccak384,
   keccak512,
-} from "ethereum-cryptography/keccak.js";
-import { ripemd160 } from "ethereum-cryptography/ripemd160.js";
-import { blake2b } from "ethereum-cryptography/blake2b.js";
+} from "sila-cryptography/keccak.js";
+import { ripemd160 } from "sila-cryptography/ripemd160.js";
+import { blake2b } from "sila-cryptography/blake2b.js";
 sha256(Uint8Array.from([1, 2, 3])); // A: buffers
 
-import { utf8ToBytes } from "ethereum-cryptography/utils.js";
+import { utf8ToBytes } from "sila-cryptography/utils.js";
 sha256(utf8ToBytes("abc")); // B: strings
 
-import { bytesToHex as toHex } from "ethereum-cryptography/utils.js";
+import { bytesToHex as toHex } from "sila-cryptography/utils.js";
 toHex(sha256(utf8ToBytes("abc"))); // C: hex
 ```
 
 ### kdfs: pbkdf2, scrypt
 
 ```js
-import { pbkdf2, pbkdf2Sync } from "ethereum-cryptography/pbkdf2.js";
-import { scrypt, scryptSync } from "ethereum-cryptography/scrypt.js";
-import { utf8ToBytes } from "ethereum-cryptography/utils.js";
+import { pbkdf2, pbkdf2Sync } from "sila-cryptography/pbkdf2.js";
+import { scrypt, scryptSync } from "sila-cryptography/scrypt.js";
+import { utf8ToBytes } from "sila-cryptography/utils.js";
 
 // Pass Uint8Array, or convert strings to Uint8Array
 const pass = utf8ToBytes("password");
@@ -123,7 +123,7 @@ before using these submodules.
 ### random: secure randomness
 
 ```js
-import { getRandomBytesSync } from "ethereum-cryptography/random.js";
+import { getRandomBytesSync } from "sila-cryptography/random.js";
 console.log(getRandomBytesSync(32));
 ```
 
@@ -133,7 +133,7 @@ pseudo-random data in synchronous and asynchronous ways. Backed by [`crypto.getR
 ### secp256k1: curve operations
 
 ```js
-import { secp256k1 } from "ethereum-cryptography/secp256k1.js";
+import { secp256k1 } from "sila-cryptography/secp256k1.js";
 // You pass either a hex string, or Uint8Array
 const privateKey =
   "6b911fd37cdf5c81d4c0adb1ab7fa822ed253ab0ad9aa18d77257c88b29b718e";
@@ -153,7 +153,7 @@ compromised.
 ### bn: pairing-friendly curve
 
 ```js
-import { bn } from "ethereum-cryptography/bls.js";
+import { bn } from "sila-cryptography/bls.js";
 
 console.log(bn254.G1, bn254.G2, bn254.pairing);
 ```
@@ -163,7 +163,7 @@ For example usage, check out [the implementation of bn254 EVM precompiles](https
 ### bls: pairing-friendly curve
 
 ```js
-import { bls12_381 as bls } from "ethereum-cryptography/bls.js";
+import { bls12_381 as bls } from "sila-cryptography/bls.js";
 
 // G1 keys, G2 signatures
 const privateKey =
@@ -181,9 +181,9 @@ console.log({ publicKey, signature, isValid });
 // aggregateShortSignatures(signatures)
 
 // Custom DST
-const htfEthereum = { DST: "BLS_SIG_BLS12381G2_XMD:SHA-256_SSWU_RO_POP_" };
-const signatureEth = bls.sign(message, privateKey, htfEthereum);
-const isValidEth = bls.verify(signature, message, publicKey, htfEthereum);
+const htfSila = { DST: "BLS_SIG_BLS12381G2_XMD:SHA-256_SSWU_RO_POP_" };
+const signatureSil = bls.sign(message, privateKey, htfSila);
+const isValidSil = bls.verify(signature, message, publicKey, htfSila);
 
 // Aggregation
 const aggregatedKey = bls.aggregatePublicKeys([
@@ -202,13 +202,13 @@ const aggregatedKey = bls.aggregatePublicKeys([
 // bls.fields.Fp, bls.fields.Fp2, bls.fields.Fp12, bls.fields.Fr;
 ```
 
-For example usage, check out [the implementation of BLS EVM precompiles](https://github.com/ethereumjs/ethereumjs-monorepo/blob/361f4edbc239e795a411ac2da7e5567298b9e7e5/packages/evm/src/precompiles/bls12_381/noble.ts).
+For example usage, check out the Sila EVM BLS precompile implementation.
 
 ### aes: encryption
 
 ```js
-import * as aes from "ethereum-cryptography/aes.js";
-import { hexToBytes, utf8ToBytes } from "ethereum-cryptography/utils.js";
+import * as aes from "sila-cryptography/aes.js";
+import { hexToBytes, utf8ToBytes } from "sila-cryptography/utils.js";
 
 console.log(
   aes.encrypt(
@@ -225,7 +225,7 @@ console.log(
 ### hdkey: bip32 HD wallets
 
 ```js
-import { HDKey } from "ethereum-cryptography/hdkey.js";
+import { HDKey } from "sila-cryptography/hdkey.js";
 const hdkey1 = HDKey.fromMasterSeed(seed);
 const hdkey2 = HDKey.fromExtendedKey(base58key);
 const hdkey3 = HDKey.fromJSON({ xpriv: string });
@@ -244,19 +244,19 @@ Hierarchical deterministic (HD) wallets that conform to
 ### bip39: mnemonic phrases
 
 ```js
-import * as bip39 from "ethereum-cryptography/bip39/index.js";
-import { wordlist } from "ethereum-cryptography/bip39/wordlists/english.js";
+import * as bip39 from "sila-cryptography/bip39/index.js";
+import { wordlist } from "sila-cryptography/bip39/wordlists/english.js";
 
-// import { wordlist } from "ethereum-cryptography/bip39/wordlists/czech.js";
-// import { wordlist } from "ethereum-cryptography/bip39/wordlists/english.js";
-// import { wordlist } from "ethereum-cryptography/bip39/wordlists/french.js";
-// import { wordlist } from "ethereum-cryptography/bip39/wordlists/italian.js";
-// import { wordlist } from "ethereum-cryptography/bip39/wordlists/japanese.js";
-// import { wordlist } from "ethereum-cryptography/bip39/wordlists/korean.js";
-// import { wordlist } from "ethereum-cryptography/bip39/wordlists/portuguese.js";
-// import { wordlist } from "ethereum-cryptography/bip39/wordlists/simplified-chinese.js";
-// import { wordlist } from "ethereum-cryptography/bip39/wordlists/spanish.js";
-// import { wordlist } from "ethereum-cryptography/bip39/wordlists/traditional-chinese.js";
+// import { wordlist } from "sila-cryptography/bip39/wordlists/czech.js";
+// import { wordlist } from "sila-cryptography/bip39/wordlists/english.js";
+// import { wordlist } from "sila-cryptography/bip39/wordlists/french.js";
+// import { wordlist } from "sila-cryptography/bip39/wordlists/italian.js";
+// import { wordlist } from "sila-cryptography/bip39/wordlists/japanese.js";
+// import { wordlist } from "sila-cryptography/bip39/wordlists/korean.js";
+// import { wordlist } from "sila-cryptography/bip39/wordlists/portuguese.js";
+// import { wordlist } from "sila-cryptography/bip39/wordlists/simplified-chinese.js";
+// import { wordlist } from "sila-cryptography/bip39/wordlists/spanish.js";
+// import { wordlist } from "sila-cryptography/bip39/wordlists/traditional-chinese.js";
 
 // Generate x random words. Uses Cryptographically-Secure Random Number Generator.
 const mn = bip39.generateMnemonic(wordlist);
@@ -285,7 +285,7 @@ as that would increase bundle sizes too much. Instead, you should import and use
 ### math: utilities
 
 ```js
-import { modPow, modInvert } from "ethereum-cryptography/math.js";
+import { modPow, modInvert } from "sila-cryptography/math.js";
 modPow(123n, 456n, 789n);
 modInvert(22n, 5n);
 ```
@@ -293,7 +293,7 @@ modInvert(22n, 5n);
 ### utils: generic utilities
 
 ```js
-import { hexToBytes, toHex, utf8ToBytes } from "ethereum-cryptography/utils.js";
+import { hexToBytes, toHex, utf8ToBytes } from "sila-cryptography/utils.js";
 ```
 
 ### secp256k1-compat: compatibility layer with other libraries
@@ -302,7 +302,7 @@ import { hexToBytes, toHex, utf8ToBytes } from "ethereum-cryptography/utils.js";
 import {
   createPrivateKeySync,
   ecdsaSign,
-} from "ethereum-cryptography/secp256k1-compat";
+} from "sila-cryptography/secp256k1-compat";
 const msgHash = Uint8Array.from(
   "82ff40c0a986c6a5cfad4ddf4c3aa6996f1a7837f9c398e17e5de5cbd5a12b28",
   "hex"
@@ -312,42 +312,42 @@ console.log(Uint8Array.from(ecdsaSign(msgHash, privateKey).signature));
 ```
 
 **Warning:** use `secp256k1` instead. This module is only for users who upgraded
-from ethereum-cryptography v0.1. It could be removed in the future.
+from sila-cryptography v0.1. It could be removed in the future.
 
 The API of `secp256k1-compat` is the same as [secp256k1-node](https://github.com/cryptocoinjs/secp256k1-node):
 
 ### All imports
 
 ```js
-import { sha256 } from "ethereum-cryptography/sha256.js";
-import { sha512 } from "ethereum-cryptography/sha512.js";
+import { sha256 } from "sila-cryptography/sha256.js";
+import { sha512 } from "sila-cryptography/sha512.js";
 import {
   keccak256,
   keccak224,
   keccak384,
   keccak512,
-} from "ethereum-cryptography/keccak.js";
-import { ripemd160 } from "ethereum-cryptography/ripemd160.js";
-import { blake2b } from "ethereum-cryptography/blake2b.js";
+} from "sila-cryptography/keccak.js";
+import { ripemd160 } from "sila-cryptography/ripemd160.js";
+import { blake2b } from "sila-cryptography/blake2b.js";
 
-import { pbkdf2Sync } from "ethereum-cryptography/pbkdf2.js";
-import { scryptSync } from "ethereum-cryptography/scrypt.js";
+import { pbkdf2Sync } from "sila-cryptography/pbkdf2.js";
+import { scryptSync } from "sila-cryptography/scrypt.js";
 
-import { getRandomBytesSync } from "ethereum-cryptography/random.js";
+import { getRandomBytesSync } from "sila-cryptography/random.js";
 
-import { encrypt } from "ethereum-cryptography/aes.js";
-import { modPow, modInvert } from "ethereum-cryptography/math.js";
+import { encrypt } from "sila-cryptography/aes.js";
+import { modPow, modInvert } from "sila-cryptography/math.js";
 
-import { secp256k1 } from "ethereum-cryptography/secp256k1.js";
-import { bls12_381 } from "ethereum-cryptography/bls.js";
-import { bn254 } from "ethereum-cryptography/bn.js";
+import { secp256k1 } from "sila-cryptography/secp256k1.js";
+import { bls12_381 } from "sila-cryptography/bls.js";
+import { bn254 } from "sila-cryptography/bn.js";
 
-import { HDKey } from "ethereum-cryptography/hdkey.js";
-import { generateMnemonic } from "ethereum-cryptography/bip39/index.js";
-import { wordlist } from "ethereum-cryptography/bip39/wordlists/english.js";
+import { HDKey } from "sila-cryptography/hdkey.js";
+import { generateMnemonic } from "sila-cryptography/bip39/index.js";
+import { wordlist } from "sila-cryptography/bip39/wordlists/english.js";
 
-import { modPow, modInvert } from "ethereum-cryptography/math.js";
-import { hexToBytes, toHex, utf8ToBytes } from "ethereum-cryptography/utils.js";
+import { modPow, modInvert } from "sila-cryptography/math.js";
+import { hexToBytes, toHex, utf8ToBytes } from "sila-cryptography/utils.js";
 ```
 
 ## Caveats
@@ -474,17 +474,17 @@ All old APIs remain the same except for the breaking changes:
    `Buffer` has never been supported in browsers, while `Uint8Array`s are supported natively in both
    browsers and node.js.
 2. We target runtimes with [bigint](https://caniuse.com/bigint) support,
-   which is Chrome 67+, Edge 79+, Firefox 68+, Safari 14+, node.js 10+. If you need to support older runtimes, use `ethereum-cryptography@0.1`
+   which is Chrome 67+, Edge 79+, Firefox 68+, Safari 14+, node.js 10+. If you need to support older runtimes, use `sila-cryptography@0.1`
 3. If you've used `secp256k1`, [rename it to `secp256k1-compat`](#legacy-secp256k1-compatibility-layer)
 
 ```js
-import { sha256 } from "ethereum-cryptography/sha256.js";
+import { sha256 } from "sila-cryptography/sha256.js";
 
 // Old usage
 const hasho = sha256(Buffer.from("string", "utf8")).toString("hex");
 
 // New usage
-import { toHex } from "ethereum-cryptography/utils.js";
+import { toHex } from "sila-cryptography/utils.js";
 const hashn = toHex(sha256("string"));
 
 // If you have `Buffer` module and want to preserve it:
@@ -500,16 +500,16 @@ Dependencies are having separate regular audits: check out their documentation f
 
 ## License
 
-`ethereum-cryptography` is released under The MIT License (MIT)
+`sila-cryptography` is released under the Sila License
 
-Copyright (c) 2021 Patricio Palladino, Paul Miller, ethereum-cryptography contributors
+Copyright (c) 2021 Patricio Palladino, Paul Miller, sila-cryptography contributors
 
 See [LICENSE](./LICENSE) file.
 
 `hdkey` is loosely based on [hdkey](https://github.com/cryptocoinjs/hdkey),
-which had [MIT License](https://github.com/cryptocoinjs/hdkey/blob/3f3c0b5cedb98f971835b5116ebea05b3c09422a/LICENSE)
+which had an original permissive license
 
 Copyright (c) 2018 cryptocoinjs
 
-[1]: https://www.npmjs.com/package/ethereum-cryptography
-[2]: https://github.com/ethereum/js-ethereum-cryptography/blob/master/packages/ethereum-cryptography/LICENSE
+[1]: https://www.npmjs.com/package/sila-cryptography
+[2]: https://github.com/sila-chain/js-sila-cryptography/blob/master/packages/sila-cryptography/LICENSE

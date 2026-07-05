@@ -1,9 +1,9 @@
 {
-  "name": "ethereum-cryptography",
+  "name": "sila-cryptography",
   "version": "3.2.0",
-  "description": "All the cryptographic primitives used in Ethereum.",
-  "repository": "https://github.com/ethereum/js-ethereum-cryptography",
-  "license": "MIT",
+  "description": "All the cryptographic primitives used in Sila.",
+  "repository": "https://github.com/sila-chain/js-sila-cryptography",
+  "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "main": "./index.js",
   "module": "./index.js",
@@ -124,7 +124,7 @@
   },
   "packageManager": "npm@9.9.4",
   "keywords": [
-    "ethereum",
+    "sila",
     "cryptography",
     "digital signature",
     "hash",

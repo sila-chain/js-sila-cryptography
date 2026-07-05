@@ -1,5 +1,5 @@
-import { decrypt, encrypt } from "ethereum-cryptography/aes";
-import { hexToBytes, toHex } from "ethereum-cryptography/utils";
+import { decrypt, encrypt } from "sila-cryptography/aes";
+import { hexToBytes, toHex } from "sila-cryptography/utils";
 import { deepStrictEqual, throws } from "./assert.ts";
 // Test vectors taken from https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38a.pdf
 const TEST_VECTORS = [

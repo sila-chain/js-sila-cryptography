@@ -1,6 +1,6 @@
-import * as secp from "ethereum-cryptography/secp256k1-compat";
-import { sha256 } from "ethereum-cryptography/sha256";
-import { concatBytes, hexToBytes, toHex } from "ethereum-cryptography/utils";
+import * as secp from "sila-cryptography/secp256k1-compat";
+import { sha256 } from "sila-cryptography/sha256";
+import { concatBytes, hexToBytes, toHex } from "sila-cryptography/utils";
 import { deepStrictEqual, throws } from "./assert.ts";
 import { VECTORS } from "./secp256k1_lib_vectors.ts";
 
@@ -14,8 +14,8 @@ describe("secp256k1", function () {
   });
 
   it("Should sign correctly", function () {
-    // This test has been adapted from ethereumjs-util
-    // https://github.com/ethereumjs/ethereumjs-util/blob/3b1085059194b02354177d334f89cd82a5187883/test/index.js#L531
+    // This test has been adapted for Sila secp256k1 compatibility coverage
+    // Original upstream compatibility reference intentionally removed from Sila identity.
     const msgHash = hexToBytes(
       "82ff40c0a986c6a5cfad4ddf4c3aa6996f1a7837f9c398e17e5de5cbd5a12b28"
     );

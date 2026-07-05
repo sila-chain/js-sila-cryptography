@@ -7,9 +7,9 @@
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
+  "license": "SEE LICENSE IN ../LICENSE",
   "dependencies": {
-    "ethereum-cryptography": "file:.."
+    "sila-cryptography": "file:.."
   },
   "devDependencies": {
     "@parcel/watcher": "2.4.1",

@@ -1,5 +1,5 @@
-import { getRandomBytes, getRandomBytesSync } from "ethereum-cryptography/random";
-import { equalsBytes } from "ethereum-cryptography/utils";
+import { getRandomBytes, getRandomBytesSync } from "sila-cryptography/random";
+import { equalsBytes } from "sila-cryptography/utils";
 import { deepStrictEqual } from "./assert.ts";
 
 describe("Random number generation", () => {

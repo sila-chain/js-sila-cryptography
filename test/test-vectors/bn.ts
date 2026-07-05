@@ -1,4 +1,4 @@
-import { bn254 } from "ethereum-cryptography/bn";
+import { bn254 } from "sila-cryptography/bn";
 import { deepStrictEqual } from "./assert.ts";
 
 describe("bn-254", () => {

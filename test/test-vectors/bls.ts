@@ -1,5 +1,5 @@
-import { bls12_381 } from "ethereum-cryptography/bls";
-import { hexToBytes } from "ethereum-cryptography/utils";
+import { bls12_381 } from "sila-cryptography/bls";
+import { hexToBytes } from "sila-cryptography/utils";
 import { deepStrictEqual } from "./assert.ts";
 
 describe("bls12-381", () => {

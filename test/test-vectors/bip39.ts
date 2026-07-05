@@ -5,11 +5,11 @@ import {
   mnemonicToSeed,
   mnemonicToSeedSync,
   validateMnemonic
-} from "ethereum-cryptography/bip39";
-import { wordlist as englishWordlist } from "ethereum-cryptography/bip39/wordlists/english";
-import { wordlist as japaneseWordlist } from "ethereum-cryptography/bip39/wordlists/japanese";
-import { wordlist as spanishWordlist } from "ethereum-cryptography/bip39/wordlists/spanish";
-import { equalsBytes, hexToBytes, toHex } from "ethereum-cryptography/utils";
+} from "sila-cryptography/bip39";
+import { wordlist as englishWordlist } from "sila-cryptography/bip39/wordlists/english";
+import { wordlist as japaneseWordlist } from "sila-cryptography/bip39/wordlists/japanese";
+import { wordlist as spanishWordlist } from "sila-cryptography/bip39/wordlists/spanish";
+import { equalsBytes, hexToBytes, toHex } from "sila-cryptography/utils";
 import { deepStrictEqual, throws } from "./assert.ts";
 
 describe("BIP39", () => {

@@ -10,7 +10,7 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "ethereum-cryptography": "file:.."
+    "sila-cryptography": "file:.."
   },
   "devDependencies": {
     "@parcel/watcher": "2.4.1",

@@ -1,5 +1,5 @@
-import { ripemd160 } from "ethereum-cryptography/ripemd160";
-import { toHex, utf8ToBytes } from "ethereum-cryptography/utils";
+import { ripemd160 } from "sila-cryptography/ripemd160";
+import { toHex, utf8ToBytes } from "sila-cryptography/utils";
 import { deepStrictEqual } from "./assert";
 
 const TEST_VECTORS = [

@@ -1,4 +1,4 @@
-import { bls12_381 } from "ethereum-cryptography/bls";
+import { bls12_381 } from "sila-cryptography/bls";
 import { deepStrictEqual } from "./assert";
 
 describe("bls12-381", () => {
